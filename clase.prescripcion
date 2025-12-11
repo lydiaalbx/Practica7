@@ -16,19 +16,18 @@ public class Prescripcion {
     
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+    private int id;
 
     public Prescripcion() {
     }
 
-    public long getId() {
+    public int getId() {
         return id;
     }
-    public void setId(long id) {
+    public void setId(int id) {
         this.id = id;
     }
 
-    // nombre de la prescripción (por ejemplo "Antibiótico 7 días")
     private String nombre;
     public String getNombre() {
         return nombre;
@@ -37,8 +36,7 @@ public class Prescripcion {
         this.nombre = nombre;
     }
 
-    // Fecha de inicio del tratamiento
-    @Column(name = "fecha_inicio")
+    
     private LocalDate fechaInicio;
     public LocalDate getFechaInicio() {
         return fechaInicio;
@@ -47,8 +45,7 @@ public class Prescripcion {
         this.fechaInicio = fechaInicio;
     }
 
-    // Fecha de fin del tratamiento
-    @Column(name = "fecha_fin")
+    
     private LocalDate fechaFin;
     public LocalDate getFechaFin() {
         return fechaFin;
@@ -57,7 +54,7 @@ public class Prescripcion {
         this.fechaFin = fechaFin;
     }
 
-    // Descripción de la prescripción
+   
     private String descripcion;
     public String getDescripcion() {
         return descripcion;
@@ -66,8 +63,7 @@ public class Prescripcion {
         this.descripcion = descripcion;
     }
 
-    // Nueva propiedad: dosis (por ejemplo "2 pastillas al día")
-    @Column(name = "dosis")
+    
     private int dosis;
     public int getDosis() {
         return dosis;
