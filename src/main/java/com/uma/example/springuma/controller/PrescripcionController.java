@@ -1,17 +1,12 @@
 package com.uma.example.springuma.controller;
 
-import java.util.List;
-
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import com.uma.example.springuma.model.Prescripcion;
-import com.uma.example.springuma.service.PrescripcionService;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/prescripciones")
 public class PrescripcionController {
-
+/*
     private final PrescripcionService prescripcionService;
 
     public PrescripcionController(PrescripcionService prescripcionService) {
@@ -59,5 +54,5 @@ public class PrescripcionController {
     @GetMapping("/medico/{medicoId}")
     public List<Prescripcion> listarPorMedico(@PathVariable Long medicoId) {
         return prescripcionService.findByMedico(medicoId);
-    }
+    }*/
 }
