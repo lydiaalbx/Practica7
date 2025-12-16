@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head> 
+    <title>Añadir Prescripción</title>
+    <meta charset="UTF-8" />
+</head>
+   
+<body>
+<h1>Añadir Prescripción</h1>
+
+<form th:action="@/listPrescripcion/{medicoId}(medicoId=${medicoId})}"
+      th:object="${/listPrescripcion/{medicoId}(medicoId=${medicoId})}"
+      method="post">
+
+    <p>Nombre:
+        <input type="text" th:field="*{nombre}" />
+    </p>
+
+    <p>Fecha Inicio:
+        <input type="date" th:field="*{fechaInicio}" />
+    </p>
+
+    <p>Fecha Fin:
+        <input type="date" th:field="*{fechaFin}" />
+    </p>
+
+    <p>Dosis:
+        <input type="number" th:field="*{dosis}" />
+    </p>
+
+    <p>Descripción:
+        <input type="text" th:field="*{descripcion}" />
+    </p>
+
+    <p>
+        <input type="submit" value="Crear Prescripción" />
+        <input type="reset" value="Reset" />
+    </p>
+</form>
+
+<a th:href="@{/listPrescripcion/{medicoId}(medicoId=${medicoId})}">
+    Atrás
+</a>
+
+</body>
+</html>

@@ -1,58 +1,71 @@
 package com.uma.example.springuma.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.uma.example.springuma.model.Prescripcion;
+import com.uma.example.springuma.model.service.PrescripcionService;
+
+import jakarta.servlet.http.HttpServletResponse;
+
 @RestController
-@RequestMapping("/prescripciones")
 public class PrescripcionController {
-/*
-    private final PrescripcionService prescripcionService;
 
-    public PrescripcionController(PrescripcionService prescripcionService) {
-        this.prescripcionService = prescripcionService;
+    @Autowired
+    private PrescripcionService prescripcionService;
+
+
+    @PostMapping(value = "/prescripcion/{medicoId}",
+                 consumes = "application/x-www-form-urlencoded")
+    public ResponseEntity<?> savePrescripcion(
+            @PathVariable Integer medicoId,
+            @ModelAttribute("prescripcion") Prescripcion prescripcion,
+            HttpServletResponse response) {
+
+        try {
+            prescripcionService.addPrescripcion(medicoId, prescripcion);
+            response.sendRedirect("/listMedico");
+            return ResponseEntity.ok().body("Prescripción creada correctamente");
+        } catch (Exception er) {
+            return ResponseEntity.status(500).body("Error creando la prescripción: " + er.getMessage());
+        }
     }
 
-    // CRUD genérico
-    @GetMapping
-    public List<Prescripcion> listar() {
-        return prescripcionService.findAll();
+
+    @PutMapping(value = "/prescripcion",
+                consumes = "application/x-www-form-urlencoded")
+    public ResponseEntity<?> updatePrescripcion(
+            @ModelAttribute("prescripcion") Prescripcion prescripcion,
+            HttpServletResponse response) {
+
+        try {
+            prescripcionService.updatePrescripcion(prescripcion);
+            response.sendRedirect("/listMedico");
+            return ResponseEntity.ok().body("Prescripción actualizada correctamente");
+        } catch (Exception er) {
+            return ResponseEntity.status(500).body("Error actualizando la prescripción: " + er.getMessage());
+        }
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Prescripcion> obtener(@PathVariable Long id) {
-        return prescripcionService.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
+ 
+    @DeleteMapping("/prescripcion/{id}")
+    public ResponseEntity<?> deletePrescripcion(
+            @PathVariable int id,
+            HttpServletResponse response) {
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Prescripcion> actualizar(@PathVariable Long id,
-                                                   @RequestBody Prescripcion p) {
-        return prescripcionService.findById(id)
-                .map(existing -> {
-                    p.setId(id);
-                    return ResponseEntity.ok(prescripcionService.save(p));
-                })
-                .orElse(ResponseEntity.notFound().build());
+        try {
+            prescripcionService.removePrescripcionID(id);
+            response.sendRedirect("/listPrescripcion");
+            return ResponseEntity.ok().body("Prescripción eliminada correctamente");
+        } catch (Exception er) {
+            return ResponseEntity.status(500).body("Error eliminando la prescripción: " + er.getMessage());
+        }
     }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> borrar(@PathVariable Long id) {
-        prescripcionService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
-
-    // *** Endpoint clave: crear prescripción para un médico concreto ***
-    @PostMapping("/medico/{medicoId}")
-    public Prescripcion crearParaMedico(@PathVariable Long medicoId,
-                                        @RequestBody Prescripcion datos) {
-        return prescripcionService.crearPrescripcion(medicoId, datos);
-    }
-
-    // Opcional: listar prescripciones de un médico
-    @GetMapping("/medico/{medicoId}")
-    public List<Prescripcion> listarPorMedico(@PathVariable Long medicoId) {
-        return prescripcionService.findByMedico(medicoId);
-    }*/
 }
+

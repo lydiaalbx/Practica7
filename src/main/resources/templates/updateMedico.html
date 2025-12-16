@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Editar Médico</title>
+</head>
+<body>
+    <h1>Editar Médico</h1>
+
+    <form th:object="${medico}"
+          th:action="@{/medico}" th:method="put" style="margin: 10px">
+
+        <p>
+            <label>ID</label>
+            <input type="number"
+                   th:field="${medico.id}"
+                   autofocus="autofocus" readonly placeholder="ID"/>
+        </p>
+
+        <p>
+            <label>Nombre</label>
+            <input type="text"
+                   th:field="${medico.nombre}"
+                   autofocus="autofocus" placeholder="Nombre"/>
+        </p>
+
+        <p>
+            <label>Apellidos</label>
+            <input type="text"
+                   th:field="${medico.apellidos}"
+                   autofocus="autofocus" placeholder="Apellidos"/>
+        </p>
+
+        <p>
+            <label>Teléfono</label>
+            <input type="text"
+                   th:field="${medico.telefono}"
+                   autofocus="autofocus" placeholder="Teléfono"/>
+        </p>
+
+        <p>
+            <label>Contraseña</label>
+            <input type="password"
+                   th:field="${medico.contrasenya}"
+                   autofocus="autofocus" placeholder="Contraseña"/>
+        </p>
+
+        <p>
+            <label>Nº Colegiado</label>
+            <input type="text"
+                   th:field="${medico.numColegiado}"
+                   autofocus="autofocus" placeholder="Nº Colegiado"/>
+        </p>
+
+        <p>
+            <label>Especialidad</label>
+            <input type="text"
+                   th:field="${medico.especialidad}"
+                   autofocus="autofocus" placeholder="Especialidad"/>
+        </p>
+
+        <p>
+            <label>Firma Electrónica</label>
+            <input type="text"
+                   th:field="${medico.firmaElectronica}"
+                   autofocus="autofocus" placeholder="Firma Electrónica"/>
+        </p>
+
+        <button type="submit">Guardar</button>
+        <a th:href="@{/listaMedico}">Atras</a>
+    </form>
+</body>
+</html>

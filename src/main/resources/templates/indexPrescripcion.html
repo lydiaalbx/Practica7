@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+  <title>Gestión de Prescripciones</title>
+</head>
+<body>
+
+<h1>Gestión de Prescripciones</h1>
+<h2>Las operaciones disponibles son:</h2>
+
+<ul>
+    <li>
+        <a th:href="@{/listPrescripcion/{medicoId}(medicoId=${medicoId})}">
+            Listar Prescripciones
+        </a>
+    </li>
+    <li>
+        <a th:href="@{/addPrescripcion/{medicoId}(medicoId=${medicoId})}">
+            Añadir Prescripción
+        </a>
+    </li>
+</ul>
+
+<a th:href="@{/listMedico}">Volver a Médicos</a>
+
+</body>
+</html>

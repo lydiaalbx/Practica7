@@ -1,0 +1,15 @@
+<form th:action="@{/medico}" th:object="${medico}" method="post">
+
+    <p>Nombre: <input type="text" th:field="*{nombre}" /></p>
+    <p>Apellidos: <input type="text" th:field="*{apellidos}" /></p>
+    <p>Teléfono: <input type="text" th:field="*{telefono}" /></p>
+    <p>Contraseña: <input type="password" th:field="*{contrasenya}" /></p>
+    <p>Nº Colegiado: <input type="text" th:field="*{numColegiado}" /></p>
+    <p>Especialidad: <input type="text" th:field="*{especialidad}" /></p>
+    <p>Firma Electrónica: <input type="text" th:field="*{firmaElectronica}" /></p>
+
+    <input type="submit" value="Crear Médico" />
+</form>
+
+<a th:href="@{/listaMedico}">Atrás</a>
+

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Editar Prescripción</title>
+</head>
+
+<body>
+	<h1>Editar Prescripción</h1>
+
+	<form th:object="${/prescripcion/{medicoId}(medicoId=${prescripcion.medico.id}"
+		  th:action="@{/prescripcion/{medicoId}(medicoId=${prescripcion.medico.id}"
+		  th:method="put"
+		  style="margin: 10px">
+
+		<p>
+			<label>ID</label>
+			<input type="number" th:field="${prescripcion.id}" readonly />
+		</p>
+
+		<p>
+			<label>Nombre</label>
+			<input type="text" th:field="${prescripcion.nombre}" />
+		</p>
+
+		<p>
+			<label>Fecha Inicio</label>
+			<input type="date" th:field="${prescripcion.fechaInicio}" />
+		</p>
+
+		<p>
+			<label>Fecha Fin</label>
+			<input type="date" th:field="${prescripcion.fechaFin}" />
+		</p>
+
+		<p>
+			<label>Dosis</label>
+			<input type="number" th:field="${prescripcion.dosis}" />
+		</p>
+
+		<p>
+			<label>Descripción</label>
+			<input type="text" th:field="${prescripcion.descripcion}" />
+		</p>
+
+		<button type="submit">Guardar</button>
+		<a th:href="@{/listPrescripcion}">Atrás</a>
+	</form>
+</body>
+</html>
